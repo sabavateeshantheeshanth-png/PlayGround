@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>Vice Coast</title>
+  <style>
+    html,body{margin:0;overflow:hidden;background:#071018;color:#fff;font-family:Inter,Arial,sans-serif;touch-action:none}
+    canvas{display:block;width:100vw;height:100vh}
+    #hud{position:fixed;inset:0;pointer-events:none;text-shadow:1px 2px 3px #000}
+    #topbar{position:absolute;left:22px;top:20px;display:flex;gap:10px;align-items:center}
+    .brand{font-weight:1000;font-style:italic;font-size:24px;letter-spacing:-2px;color:#ffef5a;transform:skew(-8deg)}
+    .brand b{color:#ff4aa2}.pill{background:rgba(7,12,20,.72);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800}.cash{color:#73ffc1}
+    #wanted{position:absolute;right:24px;top:25px;display:flex;gap:5px;font-size:23px}.star{opacity:.18}.star.on{opacity:1;color:#ffd64a}
+    #mission{position:absolute;left:22px;bottom:28px;width:260px;background:linear-gradient(90deg,rgba(7,12,20,.92),rgba(7,12,20,.55));border-left:4px solid #ff4aa2;padding:12px 14px;border-radius:4px 12px 12px 4px}.label{font-size:10px;color:#ff77b7;font-weight:900;letter-spacing:2px}.missionTitle{font-size:15px;font-weight:900;margin-top:4px}.missionSub{font-size:12px;color:#b9c7d4;margin-top:3px}
+    #speed{position:absolute;right:24px;bottom:28px;text-align:right}.speedNum{font-size:38px;font-weight:1000;font-style:italic}.gear{font-size:11px;color:#84d7ff;font-weight:900}
+    #minimap{position:absolute;right:22px;bottom:92px;width:170px;height:170px;border-radius:50%;border:4px solid rgba(255,255,255,.8);background:rgba(34,50,56,.88);overflow:hidden;box-shadow:0 8px 30px #0008}#mapCanvas{width:100%;height:100%}
+    #prompt{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);background:#111c22e8;border:1px solid #fff5;border-radius:20px;padding:9px 15px;font-size:13px;font-weight:800;display:none}
+    #toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-20px);background:#ff4aa2;color:#fff;padding:12px 18px;border-radius:8px;font-weight:900;opacity:0;transition:.35s}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    #start{position:fixed;inset:0;background:radial-gradient(circle at 70% 30%,#14505a,#071018 65%);display:flex;align-items:center;justify-content:center;z-index:10}.card{text-align:center}.logo{font-size:clamp(54px,10vw,110px);line-height:.78;font-weight:1000;font-style:italic;letter-spacing:-8px;text-shadow:7px 7px 0 #ff4aa2}.logo span{display:block;color:#ffeb68;font-size:.72em}.tag{margin-top:25px;color:#9dd5d9;letter-spacing:5px;font-size:12px}.play{pointer-events:auto;margin-top:32px;border:0;border-radius:30px;padding:15px 38px;background:#ff4aa2;color:white;font-weight:1000;font-size:16px;box-shadow:0 12px 30px #ff4aa259}.controls{margin-top:22px;font-size:11px;color:#a9bac1}
+    #touch{position:fixed;inset:0;pointer-events:none;display:none}.stick,.action{pointer-events:auto;position:absolute;border:2px solid #ffffff55;border-radius:50%;background:#ffffff18}.stick{left:24px;bottom:28px;width:108px;height:108px}.knob{position:absolute;width:46px;height:46px;border-radius:50%;background:#ffffff78;left:31px;top:31px}.action{right:28px;bottom:36px;width:74px;height:74px;text-align:center;line-height:74px;font-weight:1000}.action2{right:112px;bottom:30px;width:58px;height:58px;line-height:58px}
+    @media(pointer:coarse){#touch{display:block}#mission{bottom:150px}#minimap{width:120px;height:120px}}
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="topbar"><div class="brand">VICE <b>COAST</b></div><div class="pill cash" id="cash">$1,250</div><div class="pill" id="time">20:42</div></div>
+    <div id="wanted"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    <div id="minimap"><canvas id="mapCanvas" width="170" height="170"></canvas></div>
+    <div id="mission"><div class="label">ACTIVE JOB</div><div class="missionTitle" id="missionTitle">Sunset Getaway</div><div class="missionSub" id="missionSub">Find a ride near the motel</div></div>
+    <div id="speed"><div class="gear" id="gear">ON FOOT</div><div class="speedNum" id="speedNum">0</div></div>
+    <div id="prompt"></div><div id="toast"></div>
+  </div>
+  <div id="start"><div class="card"><div class="logo">VICE<span>COAST</span></div><div class="tag">OPEN WORLD // NEON DISTRICT</div><button class="play" id="play">ENTER THE CITY</button><div class="controls">WASD / ARROWS move · SHIFT sprint · E enter / exit · F interact · M map</div></div></div>
+  <div id="touch"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="action action2" id="brake">B</div><div class="action" id="enter">E</div></div>
+<script src="game.js"></script>
+</body>
+</html>
